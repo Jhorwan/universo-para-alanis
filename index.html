@@ -10,11 +10,11 @@ main{width:min(1100px,100%);margin:auto;padding:18px 12px 40px}.intro{text-align
 .cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#642540,#211021 65%,#080710);transition:opacity .45s,visibility .45s}.cover.hidden{opacity:0;visibility:hidden;pointer-events:none}.cover-card{width:min(100%,500px);padding:32px 22px;text-align:center;border:2px solid #d8b77e;border-radius:24px;background:#35182b;box-shadow:0 0 45px #ed679c44}.cover-card h1{font-size:clamp(2rem,8vw,3rem);font-weight:normal;color:#ffd2e3}.cover-card p{line-height:1.6;color:#f4d4e2}.start{border-radius:12px;padding:14px 24px;font-weight:bold}footer{text-align:center;color:#d1aabb;padding:24px 12px;font-size:.85rem}
 @media(max-width:600px){.frame{height:calc(100dvh - 160px);min-height:560px;border-radius:10px}nav button{padding:9px 11px;font-size:.9rem}}
 </style></head><body>
-<div class="cover" id="cover"><div class="cover-card"><div style="font-size:2.4rem">♡ ✨ ♡</div><h1>Un universo para Alanís</h1><p>Tres pequeños mundos reunidos en un solo lugar: una galaxia, nuestro cuento y una rosa que florece.</p><button class="start" id="start">Toca acá, Alanís ♡</button></div></div>
-<header><div class="brand">♡ Un universo para Alanís ♡</div><nav aria-label="Secciones"><button data-page="galaxia" aria-pressed="true">🌌 Galaxia</button><button data-page="cuento" aria-pressed="false">📖 Nuestro cuento</button><button data-page="rosa" aria-pressed="false">🌹 La rosa</button></nav></header>
-<main><div class="intro"><h1>Una sorpresa hecha para Alanís 💗</h1><p>Elige una de las tres páginas. Cada una conserva su diseño y sus animaciones originales.</p></div>
+<div class="cover" id="cover"><div class="cover-card"><div style="font-size:2.4rem">♡ ✨ ♡</div><h1>Un universo para Alanís</h1><p>Dos pequeños mundos reunidos en un solo lugar: una galaxia y una rosa que florece.</p><button class="start" id="start">Toca acá, Alanís ♡</button></div></div>
+<header><div class="brand">♡ Un universo para Alanís ♡</div><nav aria-label="Secciones"><button data-page="galaxia" aria-pressed="true">🌌 Galaxia</button><button data-page="rosa" aria-pressed="false">🌹 La rosa</button></nav></header>
+<main><div class="intro"><h1>Una sorpresa hecha para Alanís 💗</h1><p>Elige una de las dos páginas. Cada una conserva su diseño y sus animaciones originales.</p></div>
 <section class="stage active" id="galaxia"><div class="frame"><iframe title="Galaxia de amor" loading="lazy" src="galaxia.html"></iframe></div></section>
-<section class="stage" id="cuento"><div class="frame"><iframe id="cuentoFrame" title="Nuestro cuento animado" loading="lazy" src="cuento.html"></iframe></div></section>
+
 <section class="stage" id="rosa"><div class="frame"><iframe title="Una rosa para Alanís" loading="lazy" src="rosa.html"></iframe></div></section></main>
 <footer>Hecho con cariño para Alanís ♡</footer>
 <script>
@@ -22,6 +22,4 @@ const buttons=[...document.querySelectorAll('[data-page]')];
 function showPage(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===id)));document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',s.id===id));}
 buttons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('start').addEventListener('click',()=>document.getElementById('cover').classList.add('hidden'));
-const cuentoFrame=document.getElementById('cuentoFrame');
-cuentoFrame.addEventListener('load',()=>{try{const d=cuentoFrame.contentDocument;if(!d)return;d.querySelectorAll('*').forEach(el=>{if(el.childElementCount===0&&el.textContent.includes('Estefania Cano'))el.textContent=el.textContent.replaceAll('Estefania Cano','Alanís');for(const a of ['aria-label','title','alt']){const v=el.getAttribute(a);if(v&&v.includes('Estefania Cano'))el.setAttribute(a,v.replaceAll('Estefania Cano','Alanís'));}});d.title='Nuestro cuento para Alanís';}catch(e){console.warn('No se pudo personalizar el texto del cuento',e);}});
 </script></body></html>
