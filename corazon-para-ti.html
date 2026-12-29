@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08030b">
+<title>Corazón para ti ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at center,#260b22 0%,#100610 48%,#050307 100%);color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+.screen{min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#giftScreen{flex-direction:column;gap:20px}
+.eyebrow{color:#ffb4d5;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(27px,6vw,42px);color:#ffd7e8;text-shadow:0 0 18px #ff4e9b}
+.intro{max-width:440px;line-height:1.6;color:#f5dce9;font-size:16px}
+.gift-button{border:0;background:transparent;color:white;cursor:pointer;padding:12px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gift{position:relative;width:142px;height:112px;display:block;filter:drop-shadow(0 0 18px #ff4e9b);transition:transform .35s}
+.gift-box{position:absolute;bottom:0;left:8px;width:126px;height:78px;border-radius:8px;background:linear-gradient(135deg,#ff75ae,#c51d68);border:2px solid #ffd2e4}
+.gift-lid{position:absolute;top:20px;left:0;width:142px;height:25px;border-radius:7px;background:linear-gradient(135deg,#ffb0ce,#e83b83);border:2px solid #ffe0ed;transform-origin:left bottom;transition:transform .55s}
+.gift-ribbon{position:absolute;left:61px;top:20px;width:20px;height:92px;background:#fff0f6;opacity:.95}
+.gift-bow{position:absolute;top:0;left:49px;width:44px;height:28px}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:25px;height:17px;border:6px solid #fff0f6;border-radius:100% 100% 0 100%;transform:rotate(25deg)}
+.gift-bow:after{left:19px;transform:scaleX(-1) rotate(25deg)}
+.gift-button:hover .gift{transform:translateY(-7px) scale(1.04)}
+.gift-button:focus-visible{outline:2px solid #ffd7e8;border-radius:18px}
+.gift-button span:last-child{font-weight:bold;color:#ffd7e8;font-size:16px}
+#messageScreen{display:none;flex-direction:column;gap:18px;position:relative;isolation:isolate}
+#heart{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.message-card{width:min(92vw,540px);padding:30px 25px;border:1px solid rgba(255,174,211,.4);border-radius:24px;background:rgba(16,5,17,.82);box-shadow:0 0 35px rgba(255,54,140,.22);backdrop-filter:blur(7px)}
+.message-card h2{font-size:clamp(25px,5vw,36px);color:#ffd4e7;margin-bottom:18px}
+.message-card p{font-size:clamp(16px,3.5vw,19px);line-height:1.7;color:#fff0f6;margin:10px 0}
+.message-card .love{font-size:clamp(19px,4vw,23px);font-weight:bold;color:#ff9fc8;margin-top:18px}
+.small-heart{font-size:30px;margin-top:8px}
+.continue{margin-top:10px;padding:13px 22px;border:0;border-radius:999px;background:#ff72ad;color:#31091d;font-size:15px;font-weight:bold;cursor:pointer}
+.continue:hover{background:#ffc0dc}
+@media(max-width:420px){.message-card{padding:24px 18px}.gift{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="giftScreen">
+  <div class="eyebrow">Un pequeño detalle para ti</div>
+  <h1>Tengo algo para ti ❤️</h1>
+  <p class="intro">Preparé este regalito con mucho cariño. Toca el regalo para abrirlo y descubrir tu mensaje.</p>
+  <button class="gift-button" id="openGift" type="button" aria-label="Abrir el regalo">
+    <span class="gift" aria-hidden="true">
+      <span class="gift-box"></span>
+      <span class="gift-ribbon"></span>
+      <span class="gift-lid" id="giftLid"></span>
+      <span class="gift-bow"></span>
+    </span>
+    <span>🎁 Abrir mi regalito</span>
+  </button>
+</section>
+
+<section class="screen" id="messageScreen" aria-live="polite">
+  <canvas id="heart" aria-hidden="true"></canvas>
+  <div class="message-card">
+    <h2>Un deseo de mi corazón 💗</h2>
+    <p>Me gustaría que algún día me llames con cariño y me digas “amor”. Sería un detalle muy especial para mí. ❤️</p>
+    <p class="love">Te amo mucho, con todo mi corazón. ❤️</p>
+    <div class="small-heart" aria-hidden="true">💝</div>
+    <button class="continue" id="showHeart" type="button">Ver mi corazón ❤️</button>
+  </div>
+</section>
+</main>
+<script>
+const giftScreen=document.getElementById("giftScreen");
+const messageScreen=document.getElementById("messageScreen");
+const openGift=document.getElementById("openGift");
+const giftLid=document.getElementById("giftLid");
+const showHeart=document.getElementById("showHeart");
+let heartStarted=false;
+
+openGift.addEventListener("click",()=>{
+  giftLid.style.transform="translateY(-28px) rotate(-24deg)";
+  openGift.disabled=true;
+  window.setTimeout(()=>{
+    giftScreen.style.display="none";
+    messageScreen.style.display="flex";
+    startHeart();
+  },550);
+});
+
+showHeart.addEventListener("click",()=>{
+  const card=document.querySelector(".message-card");
+  card.style.display="none";
+});
+
+function startHeart(){
+  if(heartStarted)return;
+  heartStarted=true;
+  const canvas=document.getElementById("heart");
+  const ctx=canvas.getContext("2d");
+  let width=0,height=0,dpr=1;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener("resize",resize);resize();
+  function heart(t){
+    return {x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)};
+  }
+  function draw(time){
+    ctx.clearRect(0,0,width,height);
+    const scale=Math.min(width,height)*.018;
+    const cx=width/2,cy=height/2;
+    const pulse=1+.035*Math.sin(time*.003);
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.scale(scale*pulse,-scale*pulse);
+    ctx.beginPath();
+    for(let i=0;i<=500;i++){
+      const p=heart(i/500*Math.PI*2);
+      if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle="rgba(255,75,145,.65)";
+    ctx.lineWidth=.12;
+    ctx.shadowColor="#ff287e";ctx.shadowBlur=1.2;
+    ctx.stroke();
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
