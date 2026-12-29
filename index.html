@@ -1,171 +1,27 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b2b">
-<title>Un universo para Alanís 💗</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#170b20"><title>Un universo para Alanís 💗</title>
 <style>
-:root{--pink:#ff8fbd;--rose:#d94e78;--ink:#fff4fa;--night:#090817}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0,#33204e 0,#14102d 42%,#080713 100%);overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:20;padding:12px 14px;background:#090817d9;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
-.welcome{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#55213d,#1b1024 62%,#080713);transition:opacity .5s,visibility .5s}.welcome.hidden{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{width:min(100%,520px);padding:30px 22px;text-align:center;border:2px solid #d9b77d;border-radius:24px;background:#32172a;box-shadow:0 0 35px #ed679c38}.welcome-card h1{color:#ffd3e3}.welcome-card p{color:#f7d9e7;line-height:1.6}.welcome-card button{margin-top:12px;border:2px solid #d9b77d;border-radius:12px;padding:14px 24px;background:linear-gradient(120deg,#ed679c,#a83d83);color:white;font-weight:bold}.brand{text-align:center;font-size:clamp(1.15rem,4vw,1.7rem);color:#ffd5e7}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-nav button,.action{border:1px solid #ffb5d0a6;border-radius:999px;background:#ffffff10;color:white;padding:9px 14px}
-nav button[aria-pressed=true],.action.primary{background:linear-gradient(120deg,#ed679c,#a83d83);border-color:transparent}
-main{width:min(980px,100%);margin:auto;padding:26px 15px 60px}
-.panel{display:none;animation:appear .45s ease}
-.panel.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1,h2{text-align:center;font-weight:normal}
-h1{font-size:clamp(2rem,7vw,3.5rem);margin:8px 0}
-h2{color:#ffc3dc;font-size:clamp(1.5rem,5vw,2.2rem)}
-.lead{text-align:center;color:#f7d9e7;line-height:1.7;max-width:650px;margin:12px auto 24px}
-.card{max-width:760px;margin:20px auto;padding:clamp(18px,4vw,34px);border:1px solid #ffffff26;border-radius:26px;background:#ffffff0d;box-shadow:0 18px 60px #0005}
-#sky{position:relative;height:min(58vh,490px);min-height:340px;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#38235c,#100d2a 60%,#070713)}
-.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 8px #fff;animation:twinkle 2.5s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
-#heart{position:absolute;inset:0;display:grid;place-items:center;color:#ff8fbd;font-size:clamp(7rem,28vw,15rem);text-shadow:0 0 12px #ff4b9c,0 0 40px #ff4b9c,0 0 90px #a84bff;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.09);filter:brightness(1.25)}}
-.galaxy-note{text-align:center;color:#ffe1ef;margin:12px 0 0}
-.letter{display:none;margin:20px auto 0;max-width:600px;padding:22px;border-radius:20px;background:#fff3f8;color:#813858;text-align:center;line-height:1.7;box-shadow:0 10px 40px #ff72ae30}
-.letter.open{display:block}
-.book{max-width:650px;margin:0 auto;background:#fffdf8;color:#332b2e;border-radius:12px;padding:clamp(20px,5vw,42px);box-shadow:0 20px 55px #0005;border:1px solid #e6d6c5}
-.book-kicker{text-align:center;color:#9b6b7b;letter-spacing:.15em;text-transform:uppercase;font:12px Arial,sans-serif}
-.book h2{color:#4b3440;margin:10px 0}
-.chapter-count{text-align:center;color:#9b7b87;font:13px Arial,sans-serif}
-.chapter-text{font-size:1.1rem;line-height:1.85;min-height:155px}
-.quote{text-align:center;color:#a64e75;font-style:italic;min-height:28px}
-.book-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
-.book-controls button{background:#f4e3eb;color:#7d3f5c;border:0;border-radius:22px;padding:11px 16px}
-.book-controls button:disabled{opacity:.35;cursor:not-allowed}
-.rose-card{max-width:680px;margin:auto;text-align:center}
-.rose-stage{height:350px;display:grid;place-items:center;overflow:hidden}
-.rose-svg{width:min(100%,330px);height:330px}
-.stem{stroke:#4d9b61;stroke-width:8;fill:none;stroke-linecap:round;stroke-dasharray:250;stroke-dashoffset:250;transition:stroke-dashoffset 2s ease}
-.leaf{fill:#6dbb78;opacity:0;transform-origin:center;transition:opacity 1s}
-.petal{fill:#e74770;stroke:#a92752;stroke-width:2;transform-origin:150px 105px;opacity:0;transform:scale(.1);transition:opacity 1.2s,transform 1.2s}
-.petal.light{fill:#ff89a8}
-.rose-svg.bloom .stem{stroke-dashoffset:0}
-.rose-svg.bloom .leaf{opacity:1}
-.rose-svg.bloom .petal{opacity:1;transform:scale(1)}
-.rose-story{min-height:56px;line-height:1.6;color:#ffe1eb}
-.signature{color:#ffc0d9;font-style:italic;margin-top:15px}
-footer{text-align:center;color:#bba9c7;font:12px Arial,sans-serif;padding:30px 10px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div class="welcome" id="welcome"><div class="welcome-card"><div style="font-size:2.2rem">♡ ✨ ♡</div><h1>Un universo para Alanís</h1><p>Una pequeña sorpresa hecha con cariño, para alguien especial.</p><button id="welcomeStart" type="button">Toca acá, Alanís ♡</button></div></div>
-<header>
-  <div class="brand">♡ Un universo para Alanís ♡</div>
-  <nav aria-label="Secciones">
-    <button data-tab="galaxia" aria-pressed="true">🌌 Galaxia</button>
-    <button data-tab="cuento" aria-pressed="false">📖 Nuestro cuento</button>
-    <button data-tab="rosa" aria-pressed="false">🌹 La rosa</button>
-  </nav>
-</header>
-<main>
-<section class="panel active" id="galaxia">
-  <h1>Galaxy de Amor para Alanís ✨</h1>
-  <p class="lead">Hay detalles que no necesitan hacer ruido para ser especiales. Este pequeño universo guarda una sorpresa hecha con cariño para Alanís.</p>
-  <div id="sky" aria-label="Un corazón brillante rodeado de estrellas">
-    <div id="heart" aria-hidden="true">♥</div>
-  </div>
-  <p class="galaxy-note">Apreta el corazón 💗</p>
-  <div style="text-align:center"><button class="action primary" id="openLetter">Abrir mi carta</button></div>
-  <div class="letter" id="letter">
-    <h2>Feliz día ♡</h2>
-    <p>Quería regalarte un rinconcito bonito, hecho de estrellas, palabras y pequeños detalles. Gracias por cada conversación, cada risa y cada momento compartido. Que nunca te falten motivos para sonreír. ✨</p>
-    <button class="action" id="closeLetter" style="background:#b94d7b">Cerrar</button>
-  </div>
-</section>
-
-<section class="panel" id="cuento">
-  <h1>Mi futura novia ♡</h1>
-  <p class="lead">Un pequeño cuento de amor, escrito en las páginas del tiempo.</p>
-  <div class="book">
-    <div class="book-kicker">Un cuento de papel y tinta</div>
-    <h2 id="chapterTitle">Una tarde aburrida</h2>
-    <div class="chapter-count" id="chapterCount">Capítulo 1 de 10</div>
-    <p class="chapter-text" id="chapterText"></p>
-    <p class="quote" id="chapterQuote"></p>
-    <div class="book-controls">
-      <button id="prev" disabled>← Atrás</button>
-      <button id="next">Siguiente →</button>
-    </div>
-  </div>
-  <p class="signature" style="text-align:center">Mi futura novia ♡</p>
-</section>
-
-<section class="panel" id="rosa">
-  <h1>Una rosa para Alanís 🌹</h1>
-  <p class="lead">Mira lo que el osito preparó especialmente para Alanís.</p>
-  <div class="card rose-card">
-    <div class="rose-stage">
-      <svg class="rose-svg" id="roseSvg" viewBox="0 0 300 330" role="img" aria-label="Una rosa roja creciendo">
-        <path d="M150 300 C145 245 158 195 150 135" class="stem"/>
-        <path class="leaf" d="M151 235 Q95 190 72 225 Q100 265 151 235Z"/>
-        <path class="leaf" d="M151 205 Q205 160 230 195 Q202 235 151 205Z"/>
-        <g>
-          <path class="petal" d="M150 145 C95 130 95 70 135 65 C145 20 205 45 195 85 C240 100 210 155 150 145Z"/>
-          <path class="petal light" d="M150 140 C115 120 120 80 150 75 C180 70 195 115 150 140Z"/>
-          <path class="petal" d="M150 130 C135 100 150 80 170 90 C190 105 170 130 150 130Z"/>
-          <circle cx="155" cy="112" r="7" fill="#ffd46d"/>
-        </g>
-        <path d="M35 302 Q150 285 265 302" fill="none" stroke="#6a9e61" stroke-width="5" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <p class="rose-story" id="roseStory">Todo comienza con una semilla...</p>
-    <button class="action primary" id="growRose">▶ Ver cómo nace la rosa</button>
-    <button class="action" id="resetRose">↺ Volver a empezar</button>
-    <p class="signature">Cultivada con paciencia, entregada con amor. 💗</p>
-  </div>
-</section>
-</main>
-<footer>Hecho con cariño, una estrella y una rosa a la vez. 💗</footer>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#51213e,#1b1024 58%,#090711);color:#fff3f8;font-family:Georgia,serif}
+header{position:sticky;top:0;z-index:5;padding:14px 12px;background:#100914ef;backdrop-filter:blur(12px);border-bottom:1px solid #e9b6cc55}.brand{text-align:center;color:#ffd1e3;font-size:clamp(1.3rem,5vw,2rem)}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:inherit;cursor:pointer}nav button,.start{border:1px solid #d8b77e;border-radius:999px;padding:10px 15px;background:#ffffff12;color:#fff}
+nav button[aria-pressed=true],.start{background:linear-gradient(120deg,#e65b91,#a63d79)}
+main{width:min(1100px,100%);margin:auto;padding:18px 12px 40px}.intro{text-align:center;padding:12px 8px 18px}.intro h1{font-size:clamp(1.8rem,7vw,3rem);font-weight:normal;margin:10px}.intro p{line-height:1.6;color:#f2cddd;max-width:650px;margin:10px auto 18px}
+.stage{display:none}.stage.active{display:block}.frame{width:100%;height:calc(100vh - 145px);min-height:600px;border:1px solid #d8b77e;border-radius:16px;background:#100914;overflow:auto}.frame iframe{display:block;width:100%;height:100%;min-height:600px;border:0;background:transparent}
+.cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#642540,#211021 65%,#080710);transition:opacity .45s,visibility .45s}.cover.hidden{opacity:0;visibility:hidden;pointer-events:none}.cover-card{width:min(100%,500px);padding:32px 22px;text-align:center;border:2px solid #d8b77e;border-radius:24px;background:#35182b;box-shadow:0 0 45px #ed679c44}.cover-card h1{font-size:clamp(2rem,8vw,3rem);font-weight:normal;color:#ffd2e3}.cover-card p{line-height:1.6;color:#f4d4e2}.start{border-radius:12px;padding:14px 24px;font-weight:bold}footer{text-align:center;color:#d1aabb;padding:24px 12px;font-size:.85rem}
+@media(max-width:600px){.frame{height:calc(100dvh - 160px);min-height:560px;border-radius:10px}nav button{padding:9px 11px;font-size:.9rem}}
+</style></head><body>
+<div class="cover" id="cover"><div class="cover-card"><div style="font-size:2.4rem">♡ ✨ ♡</div><h1>Un universo para Alanís</h1><p>Tres pequeños mundos reunidos en un solo lugar: una galaxia, nuestro cuento y una rosa que florece.</p><button class="start" id="start">Toca acá, Alanís ♡</button></div></div>
+<header><div class="brand">♡ Un universo para Alanís ♡</div><nav aria-label="Secciones"><button data-page="galaxia" aria-pressed="true">🌌 Galaxia</button><button data-page="cuento" aria-pressed="false">📖 Nuestro cuento</button><button data-page="rosa" aria-pressed="false">🌹 La rosa</button></nav></header>
+<main><div class="intro"><h1>Una sorpresa hecha para Alanís 💗</h1><p>Elige una de las tres páginas. Cada una conserva su diseño y sus animaciones originales.</p></div>
+<section class="stage active" id="galaxia"><div class="frame"><iframe title="Galaxia de amor" loading="lazy" src="Galaxia%20de%20la%20novia.html"></iframe></div></section>
+<section class="stage" id="cuento"><div class="frame"><iframe id="cuentoFrame" title="Nuestro cuento animado" loading="lazy" src="Mi%20Futura%20Novia%20%F0%9F%98%B3%F0%9F%98%BB.html"></iframe></div></section>
+<section class="stage" id="rosa"><div class="frame"><iframe title="Una rosa para Alanís" loading="lazy" src="Una%20historia.html"></iframe></div></section></main>
+<footer>Hecho con cariño para Alanís ♡</footer>
 <script>
-document.getElementById('welcomeStart').addEventListener('click',()=>document.getElementById('welcome').classList.add('hidden'));
-const tabs=[...document.querySelectorAll('[data-tab]')];
-tabs.forEach(btn=>btn.addEventListener('click',()=>{
-  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
-  window.scrollTo({top:0,behavior:'smooth'});
-}));
-const sky=document.getElementById('sky');
-for(let i=0;i<125;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
-document.getElementById('heart').addEventListener('click',()=>document.getElementById('letter').classList.toggle('open'));
-document.getElementById('openLetter').addEventListener('click',()=>document.getElementById('letter').classList.add('open'));
-document.getElementById('closeLetter').addEventListener('click',()=>document.getElementById('letter').classList.remove('open'));
-
-const chapters=[
-{title:'Una tarde aburrida',text:'Aquel día no tenía nada de especial. El muchacho buscaba algo con qué entretenerse y abrió Facebook Parejas, sin imaginar que una simple visita terminaría convirtiéndose en una bonita casualidad.',quote:'«Voy a mirar un rato…»'},
-{title:'Una chica entre tantos perfiles',text:'Pasó algunos perfiles hasta que uno consiguió detenerlo. La foto de aquella chica le llamó la atención. No sabía nada de ella todavía, pero sintió curiosidad y decidió escribirle.',quote:'«Hola, ¿cómo estás? 😊»'},
-{title:'A su propio ritmo',text:'La conversación empezó a tomar forma. Ella era un poquito olvidadiza y casi siempre andaba ocupada; a veces tardaba en aparecer y otras veces la charla quedaba esperando. Él fue conociendo esa parte tan particular de ella, sin dejar de sonreír cuando recibía un mensaje.',quote:'«¡Volviste! Ya te me habías perdido 😂»'},
-{title:'Ahora sí, por WhatsApp',text:'Un día consiguieron pasar de los mensajes de la aplicación a WhatsApp. Con el número guardado, las conversaciones encontraron otro espacio para crecer. Empezaron a hablar de sus días, sus ocupaciones y esas pequeñas cosas que hacen que dos desconocidos se conozcan.',quote:'«Qué bueno seguir hablando contigo»'},
-{title:'Una broma con cariño',text:'Cuando la confianza fue creciendo, él empezó a decirle que estaba loca. Pero detrás de esa ocurrencia había un cariño que todavía no se animaba a confesar: le parecía una chica bonita, única y divertida. Ella quizá lo tomaba como una simple broma; él sabía que significaba un poquito más.',quote:'«Usted sí está loca… pero me cae muy bien»'},
-{title:'Dos vidas que se cruzaron',text:'También llegaron las historias personales. Él le contó que era soldado y ella le habló de sus estudios de psicología. Él tenía sus deberes y su rutina; ella, sus clases, sus lecturas y sus propios sueños. Distintos caminos, una conversación que seguía encontrando motivos para continuar.',quote:'«Soy soldado» · «Estudio psicología»'},
-{title:'Mi futura novia',text:'Entre mensajes y risas apareció un apodo que él empezó a repetir: «mi futura novia». Lo decía jugando, con un toque de atrevimiento y mucha ternura. Ella era graciosa, interesante y linda; él disfrutaba descubrir cada detalle, aunque todavía guardaba para sí lo mucho que le gustaba.',quote:'«¿Cómo está mi futura novia? 😌»'},
-{title:'Un cumpleaños para recordar',text:'Al acercarse el cumpleaños de ella, él pensó en preparar un detalle. No quería que el regalo fuera una presión ni una forma de exigir sentimientos. Quería algo sencillo y bonito, elegido con cuidado, para hacerla sonreír y demostrarle que se había acordado de su día.',quote:'«Quiero darle una sorpresa bonita»'},
-{title:'Todavía se están conociendo',text:'Y así siguen: ella con sus estudios, él con su vida y los dos compartiendo conversaciones que a veces son largas y otras veces esperan a que haya un momento libre. Todavía no son novios. No hay promesas ni etiquetas: solo interés, curiosidad y ganas de seguir hablando.',quote:'«Me gusta conocerte, sin afanes»'},
-{title:'Un regalo para ti',text:'Al final del cuento, él se acerca con un pequeño regalo. Ella lo recibe con una sonrisa y, con mucha curiosidad, comienza a abrirlo. Dentro está la sorpresa que él preparó especialmente para ella.',quote:'«Ábrelo… es para ti ❤️»'}
-];
-let chapter=0;
-function renderChapter(){const c=chapters[chapter];document.getElementById('chapterTitle').textContent=c.title;document.getElementById('chapterText').textContent=c.text;document.getElementById('chapterQuote').textContent=c.quote;document.getElementById('chapterCount').textContent='Capítulo '+(chapter+1)+' de '+chapters.length;document.getElementById('prev').disabled=chapter===0;document.getElementById('next').disabled=chapter===chapters.length-1}
-document.getElementById('prev').addEventListener('click',()=>{if(chapter>0){chapter--;renderChapter()}});
-document.getElementById('next').addEventListener('click',()=>{if(chapter<chapters.length-1){chapter++;renderChapter()}});
-renderChapter();
-
-let roseTimers=[];
-function resetRose(){roseTimers.forEach(clearTimeout);roseTimers=[];document.getElementById('roseSvg').classList.remove('bloom');document.getElementById('roseStory').textContent='Todo comienza con una semilla...';document.getElementById('growRose').textContent='▶ Ver cómo nace la rosa'}
-function growRose(){resetRose();const story=document.getElementById('roseStory');const svg=document.getElementById('roseSvg');const steps=[['Primero preparó la tierra y sembró con mucho cuidado una pequeña semilla.',500],['Cada día la regó, le dio luz y esperó con paciencia.',2600],['La semillita despertó. Un tallito verde comenzó a crecer.',4800],['El tallo se hizo fuerte y apareció un pequeño capullo.',6900],['Con sus cuidados, floreció una rosa roja, suave y hermosa.',8700],['Y después de cultivarla con tanto cariño, vino a entregártela. Porque las cosas más bonitas se dan de corazón. ❤️',10800]];
-document.getElementById('growRose').textContent='La historia está floreciendo…';
-steps.forEach(([t,ms])=>roseTimers.push(setTimeout(()=>{story.textContent=t;if(ms>=6900)svg.classList.add('bloom');if(ms===10800)document.getElementById('growRose').textContent='🌹 Ver la historia otra vez'},ms)))}
-document.getElementById('growRose').addEventListener('click',growRose);
-document.getElementById('resetRose').addEventListener('click',resetRose);
-</script>
-</body>
-</html>
+const buttons=[...document.querySelectorAll('[data-page]')];
+function showPage(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===id)));document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('active',s.id===id));}
+buttons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('start').addEventListener('click',()=>document.getElementById('cover').classList.add('hidden'));
+const cuentoFrame=document.getElementById('cuentoFrame');
+cuentoFrame.addEventListener('load',()=>{try{const d=cuentoFrame.contentDocument;if(!d)return;d.querySelectorAll('*').forEach(el=>{if(el.childElementCount===0&&el.textContent.includes('Estefania Cano'))el.textContent=el.textContent.replaceAll('Estefania Cano','Alanís');for(const a of ['aria-label','title','alt']){const v=el.getAttribute(a);if(v&&v.includes('Estefania Cano'))el.setAttribute(a,v.replaceAll('Estefania Cano','Alanís'));}});d.title='Nuestro cuento para Alanís';}catch(e){console.warn('No se pudo personalizar el texto del cuento',e);}});
+</script></body></html>
